@@ -1,0 +1,54 @@
+# ===== Unity generated / regenerable — never commit =====
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# ===== IDE project files (regenerated per machine) =====
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.DotSettings
+
+# ===== OS junk =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Build output =====
+*.apk
+*.aab
+*.unitypackage
+*.app
+*.exe
+*.zip
+/[Dd]ist/
+/[Bb]inaries/
+
+# ===== Plastic SCM (not used in this project) =====
+/.plastic/
+/ignore.conf
+
+# ===== Scene backups and crash logs =====
+*.unity.bak
+*.unity.broken
+sysinfo.txt
+crashlytics-build.properties
