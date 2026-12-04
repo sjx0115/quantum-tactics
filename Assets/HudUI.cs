@@ -599,7 +599,7 @@ public class HudUI : MonoBehaviour
             case AttackShape.Forward1:
             case AttackShape.Forward1Demon: return "the one tile directly in front";
             case AttackShape.Forward1Wide: return "front-left and front-right (NOT straight ahead)";
-            case AttackShape.Forward1x2: return "the two tiles in front (it is 2 wide)";
+            case AttackShape.Forward1x2: return "the row directly in front, spanning its full width";
             case AttackShape.Column: return "the whole column, but only the nearest target";
             case AttackShape.AnyTile: return "any tile on the board; the arrow lands next turn";
             case AttackShape.JumpOver: return "2 tiles ahead, plus 2 to each side";

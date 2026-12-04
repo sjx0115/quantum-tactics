@@ -92,10 +92,15 @@ generation was used at any point.**
 | **Game icon** | **Hand-drawn, revised twice** |
 | Background (`cosmo.png`) | Provided by the group |
 
-**Known gaps at time of submission**: the red demon sprite, the three flag
-sprites, and the black-hole card art were not finished in time. The code falls
-back to substitutes (player-side demon sprite, plain placeholder square). **We
-have not asked AI to generate these.**
+**Known gaps at time of submission**: the red demon sprite and the two
+non-blue flag sprites were never drawn. The code falls back to substitutes (the
+player-side demon sprite, the blue flag). **We have not asked AI to generate
+these.**
+
+**Audio.** The background music, "Resurgence from Abyss", was **composed by a
+friend of one of the group members** — a human, not AI. **It is the only asset in
+this project that was not made by a group member.** It is not AI-generated and we
+make no claim to having composed it.
 
 ---
 

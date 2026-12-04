@@ -245,6 +245,18 @@ public class GameManager : MonoBehaviour
         handUI.Init(uiFont);
         handUI.OnCardClicked = OnHandCardClicked;
 
+        // ★ 背景音乐：从 Resources/Audio/bgm 加载，循环播放（开局后才开始）
+        var audioGo = new GameObject("BGM");
+        audioGo.transform.SetParent(transform, false);
+        bgm = audioGo.AddComponent<AudioSource>();
+        bgm.clip = Resources.Load<AudioClip>("Audio/bgm");
+        bgm.loop = true;
+        bgm.playOnAwake = false;
+        bgm.spatialBlend = 0f;          // 2D，不做空间衰减
+        bgm.volume = BGMVolume;
+        if (bgm.clip == null)
+            Debug.LogWarning("[BGM] Resources/Audio/bgm not found - music disabled");
+
         playerHp = MaxHp;
         ap = APStart;
         turn = 0;
@@ -268,12 +280,19 @@ public class GameManager : MonoBehaviour
     HudUI hud;
     bool gameStarted;
 
+    // 背景音乐（循环）：开局后播放，回主界面停下
+    AudioSource bgm;
+    public float BGMVolume = 0.35f;
+
     /// <summary>主界面按下 PLAY 之后才真正开局</summary>
     void BeginGame()
     {
         if (gameStarted) return;
         gameStarted = true;
         if (hud != null) hud.SetInGameMenuVisible(true);
+
+        if (bgm != null && bgm.clip != null && !bgm.isPlaying) bgm.Play();
+
         StartTurn();
     }
 
@@ -368,6 +387,7 @@ public class GameManager : MonoBehaviour
     {
         FullReset();
         gameStarted = false;
+        if (bgm != null && bgm.isPlaying) bgm.Stop();
         if (hud != null)
         {
             hud.SetInGameMenuVisible(false);

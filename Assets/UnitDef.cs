@@ -10,7 +10,7 @@ public enum AttackShape
 {
     Forward1,        // the tile directly in front
     Forward1Wide,    // front-left + front-right
-    Forward1x2,      // 1x2 block in front
+    Forward1x2,      // one row in front, spanning the unit's width
     Column,          // the whole column in front -- CANNON: only the nearest target
     AnyTile,         // any tile on the board -- ARCHER
     JumpOver,        // the tile jumped over + the two beside the landing spot
@@ -117,8 +117,15 @@ public class UnitDef
                 break;
 
             case AttackShape.Forward1x2:
-                res.Add(facing);
-                res.Add(facing + Perp(facing));
+                // ★ 正前方**一格**，横向铺满单位宽度（盾兵是 2 格，所以正面 1x2 的一排）。
+                //
+                // ⚠️ 横向必须用固定的 +X 轴，**不能用 Perp(facing)**：
+                //    Perp((0,1))  = (1,0)   —— 我方朝上时对
+                //    Perp((0,-1)) = (-1,0)  —— 敌方朝下时整排向左偏一格，看起来就「歪了」
+                //    而体型永远是水平排布的（BodyW 沿 +X、BodyH 沿 +Y），
+                //    所以前后位移用 facing，横向位移用 Vector2Int.right。
+                for (int dx = 0; dx < Mathf.Max(1, BodyW); dx++)
+                    res.Add(facing + new Vector2Int(dx, 0));
                 break;
 
             case AttackShape.Column:
