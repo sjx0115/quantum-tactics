@@ -151,7 +151,7 @@ balance wrong, we corrected it — see section 1.5 and section 6.
 |---|---|
 | **`Docs/original-design/initial-rules.txt`** | **Written by Wang Zhehao, 2026-11-22. Human-written; reproduced unmodified.** |
 | **`Docs/original-design/improvement-notes-1.txt`** | **Written by Wang Zhehao, 2026-11-29. Human-written; reproduced unmodified.** |
-| **`Docs/README_full.docx`** (the full illustrated documentation) | **Written by Li Fangyao**, a group member. Later edited by the group **with AI assistance** to correct factual errors (action-point figures, member details, the deployment rules) and to shorten the AI usage section, which had understated AI involvement |
+| **`Docs/README_full.docx`** (the full illustrated documentation) | **Written by Li Fangyao**, a group member. Later edited by the group **with AI assistance**: section 2.1 was written by AI, the workload distribution in section 4 was prepared with AI assistance from the conversation history and the members' own accounts, and the AI usage section was drafted by AI (its original version understated how much of the code AI had produced) |
 | `README.md` (repository front page) | Short front page; AI drafted it from the group's material |
 | `AI_USAGE.md` (this file) | **AI drafted; we supplied the division of labour and corrected the detail** |
 | `CONTRIBUTION.md` | **AI drafted from our division of labour; the per-member content is ours** |
