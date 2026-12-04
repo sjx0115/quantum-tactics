@@ -203,15 +203,27 @@ The accurate record is:
 
 ---
 
-## 9. Other group members
+## 9. Other group members — no AI usage
 
-**⚠️ Per the teaching team's rule, conversation histories of ALL group members
-must be included.** This statement covers the AI use of the member whose
-conversation is attached.
+**The other members of this group did not use any AI tool for this project.**
 
-**Other members are asked to submit their own conversation histories** if they
-used any AI tools. If a member did not use AI, this should be stated explicitly
-in `CONTRIBUTION.md`.
+To be explicit, since the teaching team requires the conversation histories of
+all group members:
 
-*[To be completed before submission: list each member and attach their
-conversation if applicable.]*
+| Member | AI tools used for this project |
+|---|---|
+| The member whose conversation is attached | AI assistant used for code implementation (see above) |
+| **All other members** | **None.** No AI chat, no AI image generation, no AI music, no AI writing |
+
+**Why this is the case**: the code was one member's responsibility end to end, so
+that member's conversation with the AI is the complete record of AI involvement
+in this project. The other members contributed hand-drawn art, rule discussion,
+playtesting and feedback — all produced without AI.
+
+**No additional conversation histories exist to submit.** If we had used other
+AI tools we would disclose them; we are not aware of any undisclosed AI use.
+
+**Specifically on the artwork**: every sprite, card illustration, and the game
+icon were drawn by hand by a group member. **No AI image generation was used at
+any point.** The game icon was drawn and then revised twice, both revisions by
+hand.
