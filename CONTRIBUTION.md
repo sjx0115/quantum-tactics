@@ -73,22 +73,33 @@ generation was used at any point.**
 | **Battle flag** | The flag piece |
 | **Background** | `cosmo.png` starfield |
 
-**Documented the group's rules — twice, in writing.**
+**Documented the group's rules — twice, in writing. Both documents are in the
+repository, unmodified.**
 
-1. **Wrote the first rules document**: after the prototype discussions, Wang
-   Zhehao wrote them up into the initial written rule set. **This is what turned
-   a discussion into a playable specification** — the design work of all three
-   members passed through this document.
-2. **Wrote an intermediate revision note**: as the design evolved, Wang Zhehao
-   also wrote an improvement document. That note is where several concrete rule
-   changes were first put in writing — for example *the Shield unit becoming a
-   1×2 footprint*, a change that is still in the final game.
+1. **Wrote the first rules document** —
+   [`Docs/original-design/initial-rules.txt`](Docs/original-design/initial-rules.txt)
+   (2026-11-22). After the prototype discussions, Wang Zhehao wrote them up into
+   the initial written rule set: board size, resource phases, deployment,
+   action-point economy, the four original cards, and the unit table. **This is
+   what turned a discussion into a playable specification** — the design work of
+   all three members passed through this document.
+2. **Wrote an intermediate revision note** —
+   [`Docs/original-design/improvement-notes-1.txt`](Docs/original-design/improvement-notes-1.txt)
+   (2026-11-29). Nine concrete changes written once a playable prototype existed.
+   **Seven of the nine are in the final game**, including the Shield unit
+   becoming a 1×2 footprint, the archer's arrow landing a turn later, and the
+   assassin's ±2-column search.
+
+   That note also contains a line about **how to work with the AI**: *"don't feed
+   this document to the AI directly — enter the requirements one at a time as
+   prompts instead."* It is reproduced unedited. **It is the clearest evidence
+   that the group was directing the AI, not receiving a finished product.**
 
 **Also contributed a design suggestion**: that the card face should embed the
 illustration with the card text below it, rather than forcing a fixed 400×500
 layout. This directly shaped how the card UI was implemented.
 
-**AI usage: none.**
+**AI usage: none.** Every document Wang Zhehao wrote was written by hand.
 
 ---
 

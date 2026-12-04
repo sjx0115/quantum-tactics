@@ -144,6 +144,8 @@ balance wrong, we corrected it — see section 1.5 and section 6.
 
 | Document | How it was produced |
 |---|---|
+| **`Docs/original-design/initial-rules.txt`** | **Written by Wang Zhehao, 2026-11-22. Human-written; reproduced unmodified.** |
+| **`Docs/original-design/improvement-notes-1.txt`** | **Written by Wang Zhehao, 2026-11-29. Human-written; reproduced unmodified.** |
 | `README.md` (repository front page) | **Written by Li Fangyao**, a group member |
 | `AI_USAGE.md` (this file) | **AI drafted; we supplied the division of labour and corrected the detail** |
 | `CONTRIBUTION.md` | **AI drafted from our division of labour; the per-member content is ours** |
@@ -152,14 +154,26 @@ balance wrong, we corrected it — see section 1.5 and section 6.
 | `Docs/balance-tables.md` | AI compiled from our numbers; the numbers are ours |
 | `Docs/changelog.md` (v0.3→v1.0 changelog) | AI drafted each entry during development; the changes and reasons are ours |
 
-**The written rules themselves were our own work**: Wang Zhehao wrote the first
-rules document after the prototype discussions, and later wrote an intermediate
-revision note that fixed several concrete rules in writing (for example the
-Shield unit becoming a 1×2 footprint). The AI's involvement in documentation was
-in turning our decisions into prose, not in making the decisions.
+**The rules themselves were written by hand, before the code existed.**
+Two human-written documents are in the repository, unmodified:
 
-**We are not claiming authorship of the prose in `Docs/`.** Those documents
+- **`Docs/original-design/initial-rules.txt`** (2026-11-22) — the first rules
+  document, written by Wang Zhehao after the prototype discussions. Most of what
+  it describes was later replaced; it records where the design started.
+- **`Docs/original-design/improvement-notes-1.txt`** (2026-11-29) — nine concrete
+  changes written once a playable prototype existed. Seven of the nine are in the
+  final game (Shield footprint 1×2, archer's delayed arrow, assassin's ±2 column
+  search, health bars, black-hole rarity plus removal of the hand cap, turn
+  banner, main menu).
+
+**The same document contains a line about how to work with the AI** — "don't feed
+this document to the AI directly, enter the requirements one at a time as prompts
+instead". We reproduce it unedited. It is our clearest evidence that the group was
+**directing** the AI rather than receiving a finished product.
+
+**We are not claiming authorship of the prose in `Docs/*.md`.** Those documents
 record our decisions; the sentences were largely written by AI and reviewed by us.
+**The two `.txt` documents in `Docs/original-design/` are entirely our own writing.**
 
 ---
 
