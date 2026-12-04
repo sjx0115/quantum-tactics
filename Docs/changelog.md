@@ -1,5 +1,12 @@
 # 量子战棋 —— Unity 原型（v0.3）
 
+> **⚠️ This file was written by AI.**
+>
+> It was drafted by AI from the group's own design decisions and reviewed by the
+> group. It is **not** part of the group's written submission — that is
+> [`README_full.docx`](README_full.docx). Where the two differ, the group's
+> document is authoritative.
+
 ## 怎么跑
 
 1. Unity 新建 **2D (Core)** 项目

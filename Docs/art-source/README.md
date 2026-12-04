@@ -1,3 +1,10 @@
+
+> **⚠️ This file was written by AI.**
+>
+> It was drafted by AI from the group's own design decisions and reviewed by the
+> group. It is **not** part of the group's written submission — that is
+> [`../README_full.docx`](../README_full.docx). Where the two differ, the group's
+> document is authoritative.
 ﻿# Art source files
 
 `.aseprite` project files and their PNG exports, from the drawing stage.

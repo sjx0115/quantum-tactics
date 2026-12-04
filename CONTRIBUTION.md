@@ -43,7 +43,7 @@ with the icon.
 
 **Balance.** All unit HP, damage, movement, action-point costs, the
 reinforcement schedule and card draw weights. See
-[`Docs/balance-tables.md`](Docs/balance-tables.md).
+the unit tables in `Docs/README_full.docx`.
 
 **Code.** Worked with an AI assistant to implement all ~6,200 lines of C#.
 **The AI wrote the code; Shen Jiaxu supplied the specifications, reviewed it, and
@@ -51,7 +51,7 @@ corrected its errors.** Full disclosure in [`AI_USAGE.md`](AI_USAGE.md).
 
 **Testing and debugging.** Led playtesting and found and reported almost all
 bugs; twelve are catalogued in
-[`Docs/rules-manual.md`](Docs/rules-manual.md) §10.3.
+`AI_USAGE.md` §6.
 
 **AI usage: the only member who used AI tools.** Their complete, unedited
 conversation is at

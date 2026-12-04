@@ -1,11 +1,18 @@
 # 设计说明：这套规则如何对应课程内容
 
+> **⚠️ This file was written by AI.**
+>
+> It was drafted by AI from the group's own design decisions and reviewed by the
+> group. It is **not** part of the group's written submission — that is
+> [`README_full.docx`](README_full.docx). Where the two differ, the group's
+> document is authoritative.
+
 **CCST9077 期末项目 — Quantum Tactics（量子战棋）**
 
 > 这份文档回答一个代码回答不了的问题：
 > **这个游戏为什么能说明量子力学？**
 >
-> 规则手册（`rules-manual.md`）讲的是"怎么玩"；这份讲的是"为什么这样设计"，
+> 主文档（`README_full.docx`）讲的是"怎么玩"；这份讲的是"为什么这样设计"，
 > 以及每一条机制分别对应课程的哪一部分。
 
 ---

@@ -55,7 +55,7 @@ because it doubled the rule burden without adding play value.
 **1.3 Every number.** Unit HP, damage, move range, action-point costs, the
 reinforcement schedule, card draw weights. These were derived from a stated
 target — *"a pike should take five hits to kill a cannon"* — and then iterated
-through playtesting. See `Docs/balance-tables.md`.
+through playtesting. See the unit table in `Docs/README_full.docx`.
 
 **1.4 Rules that the AI was told to implement, not asked to design.** Attack
 shapes per unit, the "two branches of one volley take the maximum, not the sum"
@@ -156,8 +156,6 @@ balance wrong, we corrected it — see section 1.5 and section 6.
 | `AI_USAGE.md` (this file) | **AI drafted; we supplied the division of labour and corrected the detail** |
 | `CONTRIBUTION.md` | **AI drafted from our division of labour; the per-member content is ours** |
 | `Docs/design-rationale.md` | AI drafted; the arguments and the physics corrections are ours |
-| `Docs/rules-manual.md` | AI drafted; the rules described are ours |
-| `Docs/balance-tables.md` | AI compiled from our numbers; the numbers are ours |
 | `Docs/changelog.md` (v0.3→v1.0 changelog) | AI drafted each entry during development; the changes and reasons are ours |
 
 **The rules themselves were written by hand, before the code existed.**
@@ -188,7 +186,7 @@ record our decisions; the sentences were largely written by AI and reviewed by u
 - **We found the bugs.** We played the game, noticed wrong behaviour, and
   reported the symptom in specific terms.
 - **The AI located and fixed them.** Twelve are catalogued in
-  `Docs/rules-manual.md` §10.3.
+  `CONTRIBUTION.md`.
 - **We verified each fix** by playing again.
 
 **Time spent on this was substantial** — the transcript shows the playtest-and-fix
