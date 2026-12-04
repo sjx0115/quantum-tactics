@@ -91,9 +91,9 @@ Assets/             C# gameplay code, runtime-built UI, sprites, scene
   HudUI.cs            all runtime UI (menus, codex, toasts, info panel)
   UnitDef.cs          unit stats and card definitions
 Docs/               design documentation
-  README.md           version changelog (v0.3 → v1.0) and the reasoning behind each change
-  规则手册_v2.md        full rules manual, with a change table against the original design
-  数值总表.md          balance tables
+  changelog.md           version changelog (v0.3 → v1.0) and the reasoning behind each change
+  rules-manual.md        full rules manual, with a change table against the original design
+  balance-tables.md          balance tables
 ProjectSettings/    Unity project settings
 Packages/           package manifest
 ```
