@@ -151,7 +151,8 @@ balance wrong, we corrected it — see section 1.5 and section 6.
 |---|---|
 | **`Docs/original-design/initial-rules.txt`** | **Written by Wang Zhehao, 2026-11-22. Human-written; reproduced unmodified.** |
 | **`Docs/original-design/improvement-notes-1.txt`** | **Written by Wang Zhehao, 2026-11-29. Human-written; reproduced unmodified.** |
-| `README.md` (repository front page) | **Written by Li Fangyao**, a group member |
+| **`Docs/README_full.docx`** (the full illustrated documentation) | **Written by Li Fangyao**, a group member. Later edited by the group **with AI assistance** to correct factual errors (action-point figures, member details, the deployment rules) and to shorten the AI usage section, which had understated AI involvement |
+| `README.md` (repository front page) | Short front page; AI drafted it from the group's material |
 | `AI_USAGE.md` (this file) | **AI drafted; we supplied the division of labour and corrected the detail** |
 | `CONTRIBUTION.md` | **AI drafted from our division of labour; the per-member content is ours** |
 | `Docs/design-rationale.md` | AI drafted; the arguments and the physics corrections are ours |
