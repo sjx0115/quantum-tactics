@@ -144,7 +144,7 @@ balance wrong, we corrected it — see section 1.5 and section 6.
 
 | Document | How it was produced |
 |---|---|
-| `README.md` (repository front page) | **AI drafted from our project; a group member is rewriting it in their own hand** |
+| `README.md` (repository front page) | **Written by Li Fangyao**, a group member |
 | `AI_USAGE.md` (this file) | **AI drafted; we supplied the division of labour and corrected the detail** |
 | `CONTRIBUTION.md` | **AI drafted from our division of labour; the per-member content is ours** |
 | `Docs/design-rationale.md` | AI drafted; the arguments and the physics corrections are ours |
@@ -152,8 +152,14 @@ balance wrong, we corrected it — see section 1.5 and section 6.
 | `Docs/balance-tables.md` | AI compiled from our numbers; the numbers are ours |
 | `Docs/changelog.md` (v0.3→v1.0 changelog) | AI drafted each entry during development; the changes and reasons are ours |
 
-**We are not claiming authorship of the prose.** The documents record our
-decisions; the sentences were largely written by AI and reviewed by us.
+**The written rules themselves were our own work**: Wang Zhehao wrote the first
+rules document after the prototype discussions, and later wrote an intermediate
+revision note that fixed several concrete rules in writing (for example the
+Shield unit becoming a 1×2 footprint). The AI's involvement in documentation was
+in turning our decisions into prose, not in making the decisions.
+
+**We are not claiming authorship of the prose in `Docs/`.** Those documents
+record our decisions; the sentences were largely written by AI and reviewed by us.
 
 ---
 
