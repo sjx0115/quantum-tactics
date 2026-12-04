@@ -98,9 +98,9 @@ player-side demon sprite, the blue flag). **We have not asked AI to generate
 these.**
 
 **Audio.** The background music, "Resurgence from Abyss", was **composed by a
-friend of one of the group members** — a human, not AI. **It is the only asset in
-this project that was not made by a group member.** It is not AI-generated and we
-make no claim to having composed it.
+friend of one of the group members and is used with permission.** It is a human
+composition, **not AI-generated**. It is the only asset in this project that was
+not made by a group member, and we make no claim to having composed it.
 
 ---
 
