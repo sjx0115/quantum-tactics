@@ -109,7 +109,6 @@ public class GameManager : MonoBehaviour
     // 友军发放节奏（间隔 3、2、3、2… 交替）
     int nextFriendlyTurn = 1;
     int friendlyGapIdx;        // 0 → 用 GapA(3)，1 → 用 GapB(2)
-    int friendlyDealtCount;
 
     // 重铸：每弃掉两张量子卡换一张新的
     int discardedCards;
@@ -132,7 +131,7 @@ public class GameManager : MonoBehaviour
         msg = $"Arrow in the air -> {tile.x},{tile.y} (lands next turn)";
     }
 
-    /// <summary>落点上的瞄准标记（暂时用红圆环代替素材）</summary>
+    /// <summary>落点上的瞄准标记（弓手专用，用手绘准星素材；素材缺失时退回程序生成的圆环）</summary>
     GameObject CreateAimMarker(Vector2Int tile, Team shooterTeam)
     {
         var go = new GameObject($"Aim_{tile.x}_{tile.y}");
@@ -141,11 +140,16 @@ public class GameManager : MonoBehaviour
         go.transform.localScale = Vector3.one * 0.62f;
 
         var sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = ArtLibrary.Ring;
-        // 玩家的箭 = 红环；敌方的箭 = 橙环（一眼能分清是谁在瞄准）
+
+        var art = ArtLibrary.Aim;
+        sr.sprite = art != null ? art : ArtLibrary.Ring;
+
+        // 准星素材本身就是红色。玩家射出的箭用原色；敌方的箭压暗一档（红色无法
+        // 相乘成橙色，所以靠明度区分——两边落点本来也分区，不会看混）。
         sr.color = shooterTeam == Team.Player
-            ? new Color(1.00f, 0.25f, 0.25f, 0.90f)
-            : new Color(1.00f, 0.60f, 0.20f, 0.90f);
+            ? new Color(1f, 1f, 1f, 0.92f)
+            : new Color(0.62f, 0.38f, 0.38f, 0.78f);
+
         sr.sortingOrder = 30;      // 画在棋子之上
 
         return go;
@@ -246,7 +250,6 @@ public class GameManager : MonoBehaviour
         turn = 0;
         nextFriendlyTurn = FirstFriendlyTurn;
         friendlyGapIdx = 0;
-        friendlyDealtCount = 0;
         discardedCards = 0;
 
         // ★ HUD（行动点/血量面板、回合数、回合横幅、主界面）
@@ -333,7 +336,6 @@ public class GameManager : MonoBehaviour
         // 重置发放节奏与重铸计数
         nextFriendlyTurn = FirstFriendlyTurn;
         friendlyGapIdx = 0;
-        friendlyDealtCount = 0;
         discardedCards = 0;
 
         // 让 HUD 的缓存失效，下一帧一定会重画
@@ -597,12 +599,11 @@ public class GameManager : MonoBehaviour
         // ---- 3. 发己方棋子：第 1 回合第一张，之后间隔 3、2、3、2… 交替 ----
         if (turn == nextFriendlyTurn)
         {
-            // 第一张纯随机；之后的间歇补给按优先级（廉价近战 → 中坚 → 重型）
-            bool prioritise = friendlyDealtCount > 0;
-            var q = RollUnit(prioritise);
+            // ★ 纯随机：在「还有余量的类别」里等概率挑一类，再在这一类里等概率挑一个。
+            //   数量由类别上限约束，不再按优先级排序 —— 否则廉价近战→中坚会依次填满，
+            //   刺客和恶魔要等第 10 张才可能出现，实际一局根本等不到。
+            var q = RollUnit();
             if (q != null) hand.Add(HandItem.PlayerUnit(q));
-
-            friendlyDealtCount++;
 
             int gap = (friendlyGapIdx == 0) ? FriendlyGapA : FriendlyGapB;
             friendlyGapIdx = 1 - friendlyGapIdx;
@@ -701,39 +702,6 @@ public class GameManager : MonoBehaviour
 
     bool ClassHasRoom(UnitClass c) => CountClass(c) < CapOf(c);
 
-    /// <summary>
-    /// 发一个己方棋子。
-    /// prioritise = false：从所有还有余量的类里随机
-    /// prioritise = true ：按 廉价近战 → 中坚 → 重型 的优先级取第一个有余量的类
-    /// 候选类别必须同时满足「类别没到上限」**和**「池子里确实有这种兵」。
-    /// 返回 null 表示所有类别都满了。
-    /// </summary>
-    QuantumState RollUnit(bool prioritise)
-    {
-        var pool = PlayerPool();
-
-        // 按类别把「当前已解锁」的兵种分组
-        var byClass = new Dictionary<UnitClass, List<UnitKind>>();
-        foreach (var c in new[] { UnitClass.CheapMelee, UnitClass.Mid, UnitClass.Heavy })
-            byClass[c] = new List<UnitKind>();
-        foreach (var k in pool) byClass[ClassOf(k)].Add(k);
-
-        // 只有在「有兵种 且 没到上限」的类别里挑
-        var available = new List<UnitClass>();
-        foreach (var c in new[] { UnitClass.CheapMelee, UnitClass.Mid, UnitClass.Heavy })
-            if (byClass[c].Count > 0 && ClassHasRoom(c)) available.Add(c);
-
-        if (available.Count == 0) return null;
-
-        // available 已经是「廉价近战 → 中坚 → 重型」的顺序
-        UnitClass chosen = prioritise
-            ? available[0]
-            : available[Random.Range(0, available.Count)];
-
-        var candidates = byClass[chosen];
-        return QuantumState.Definite(candidates[Random.Range(0, candidates.Count)]);
-    }
-
     /// <summary>己方棋子池：全兵种，不再按回合解锁</summary>
     UnitKind[] PlayerPool()
     {
@@ -744,12 +712,29 @@ public class GameManager : MonoBehaviour
         };
     }
 
+    /// <summary>
+    /// 发一个己方棋子：在「类别还有余量」的类别里等概率挑一类，再在这一类里等概率挑一个。
+    /// 只有类别上限（廉价近战 5 / 中坚 3 / 重型 2）约束数量，没有优先级。
+    /// </summary>
     QuantumState RollUnit()
     {
         var pool = PlayerPool();
-        // ★ v0.5：友方的兵种永远是确定的，只有血量可能叠加。
-        //   所以这里不再生成叠加态。
-        return QuantumState.Definite(pool[Random.Range(0, pool.Length)]);
+
+        var byClass = new Dictionary<UnitClass, List<UnitKind>>();
+        foreach (var c in new[] { UnitClass.CheapMelee, UnitClass.Mid, UnitClass.Heavy })
+            byClass[c] = new List<UnitKind>();
+        foreach (var k in pool) byClass[ClassOf(k)].Add(k);
+
+        // 只有「池子里确实有这种兵」且「这一类还没到上限」的类别才算候选
+        var available = new List<UnitClass>();
+        foreach (var c in new[] { UnitClass.CheapMelee, UnitClass.Mid, UnitClass.Heavy })
+            if (byClass[c].Count > 0 && ClassHasRoom(c)) available.Add(c);
+
+        if (available.Count == 0) return null;
+
+        var chosen = available[Random.Range(0, available.Count)];
+        var candidates = byClass[chosen];
+        return QuantumState.Definite(candidates[Random.Range(0, candidates.Count)]);
     }
 
     /// <summary>

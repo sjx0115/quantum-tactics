@@ -91,7 +91,7 @@ public static class ArtLibrary
             case CardKind.Interfere:             name = "interfere"; break;
             case CardKind.InterfereConstructive: name = "interfere"; break;  // 暂时共用同一张卡面
             case CardKind.Entangle:              name = "entangle";  break;
-            case CardKind.Teleport:              name = "entangle";  break;  // 暂时共用
+            case CardKind.Teleport:              name = "teleport";  break;
             case CardKind.Superpose:             name = "superpose"; break;
             case CardKind.BlackHole:             name = "blackhole"; break;
             default:                             name = "interfere"; break;
@@ -100,6 +100,9 @@ public static class ArtLibrary
     }
 
     public static Sprite Background => Load("Sprites/bg/cosmo");
+
+    /// <summary>弓手落点上的瞄准图标（手绘素材，没有时退回程序生成的圆环）</summary>
+    public static Sprite Aim => Load("Sprites/ui/aim");
 
     // =====================================================================
     // 程序生成的圆环（弓手瞄准标记用）
