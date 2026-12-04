@@ -50,8 +50,7 @@ the unit tables in `Docs/README_full.docx`.
 corrected its errors.** Full disclosure in [`AI_USAGE.md`](AI_USAGE.md).
 
 **Testing and debugging.** Led playtesting and found and reported almost all
-bugs; twelve are catalogued in
-`AI_USAGE.md` §6.
+bugs; the twelve most substantial are listed in [`AI_USAGE.md`](AI_USAGE.md) §6.
 
 **AI usage: the only member who used AI tools.** Their complete, unedited
 conversation is at
@@ -86,9 +85,9 @@ repository, unmodified.**
 2. **Wrote an intermediate revision note** —
    [`Docs/original-design/improvement-notes-1.txt`](Docs/original-design/improvement-notes-1.txt)
    (2026-11-29). Nine concrete changes written once a playable prototype existed.
-   **Seven of the nine are in the final game**, including the Shield unit
-   becoming a 1×2 footprint, the archer's arrow landing a turn later, and the
-   assassin's ±2-column search.
+   **All nine are in the final game**, including the Shield unit becoming a
+   1×2 footprint, the archer's arrow landing a turn later, and the assassin's
+   ±2-column search.
 
    That note also contains a line about **how to work with the AI**: *"don't feed
    this document to the AI directly — enter the requirements one at a time as

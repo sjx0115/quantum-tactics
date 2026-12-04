@@ -23,7 +23,7 @@
 | **Images** — all sprites, icons, card art | **Human** (hand-drawn) |
 | **Animation design** — what moves, when, how it looks | **Human** |
 | **Code** — every line of C# implementation | **AI** |
-| **Documentation text** — README, rules manual, this statement | **AI drafted; human reviewed, corrected, and in places rewrote** |
+| **Documentation text** — README, the full documentation, this statement | **AI drafted; human reviewed, corrected, and in places rewrote** |
 | **Debugging** | **Human found and reported symptoms; AI located and fixed; human verified** |
 
 **Per the teaching team's rule that AI-generated parts do not count as our
@@ -75,8 +75,9 @@ teleportation card whose effect was a four-way uniform mixture (25% each of four
 unit types). We rejected it: after Bell measurement the measured subsystems are
 each **maximally mixed within their own two basis states**, not mixed across
 four types — a unit cannot exhibit a type it never had. The implemented card
-follows the corrected physics. **This correction is ours; the AI had accepted the
-original proposal and implemented it.**
+follows the corrected physics. **When the proposal was made, the AI's analysis
+identified the error, and the group decided to implement the corrected version.
+The decision was the group's; only the corrected card was ever built.**
 
 ---
 
@@ -87,8 +88,8 @@ generation was used at any point.**
 
 | Asset | Notes |
 |---|---|
-| Unit sprites (blue / light-blue / red sets) | Hand-drawn; two team colour sets produced for comparison |
-| Card art — interference, entanglement, superposition | Hand-drawn |
+| Unit sprites | Hand-drawn. Two player palettes (deep blue and light blue) were produced so the team could compare them; the enemy set is red |
+| Card art — interference, entanglement, superposition, teleportation, black hole | Hand-drawn |
 | **Game icon** | **Hand-drawn, revised twice** |
 | Background (`cosmo.png`) | Provided by the group |
 
@@ -122,8 +123,8 @@ We decided **what** should animate and **how it should read**:
 
 ## 4. Code — entirely AI-generated
 
-**All C# in this project was written by AI.** Approximately 6,000 lines across
-14 files, in `Assets/`. For transparency, file by file:
+**All C# in this project was written by AI.** About 5,900 lines across 13 files
+in `Assets/`. For transparency, file by file:
 
 | File | Content | Origin |
 |---|---|---|
@@ -165,10 +166,11 @@ Two human-written documents are in the repository, unmodified:
   document, written by Wang Zhehao after the prototype discussions. Most of what
   it describes was later replaced; it records where the design started.
 - **`Docs/original-design/improvement-notes-1.txt`** (2026-11-29) — nine concrete
-  changes written once a playable prototype existed. Seven of the nine are in the
-  final game (Shield footprint 1×2, archer's delayed arrow, assassin's ±2 column
-  search, health bars, black-hole rarity plus removal of the hand cap, turn
-  banner, main menu).
+  changes written once a playable prototype existed. **All nine are in the final
+  game**: category-coloured and grouped hand, AP/HP panel on the left edge, Shield
+  footprint 1×2, archer's arrow landing a turn later, assassin's ±2-column search,
+  health bars, rarer black hole with the hand cap removed, turn banner and counter,
+  and the main menu.
 
 **The same document contains a line about how to work with the AI** — "don't feed
 this document to the AI directly, enter the requirements one at a time as prompts
@@ -183,14 +185,29 @@ record our decisions; the sentences were largely written by AI and reviewed by u
 
 ## 6. Debugging — shared
 
-- **We found the bugs.** We played the game, noticed wrong behaviour, and
-  reported the symptom in specific terms.
-- **The AI located and fixed them.** Twelve are catalogued in
-  `CONTRIBUTION.md`.
+- **We found the bugs.** We played the game, noticed wrong behaviour, and reported
+  the symptom in specific terms.
+- **The AI located and fixed them.** Twelve of the more substantial ones are
+  listed below.
 - **We verified each fix** by playing again.
 
-**Time spent on this was substantial** — the transcript shows the playtest-and-fix
-loop running across many sessions.
+**Time spent on this was substantial** — the transcript shows the
+playtest-and-fix loop running across many sessions.
+
+| # | Symptom | Cause |
+|---|---|---|
+| 1 | A player's worst-case HP was under-reported | Claims were grouped by source only, so separate turns of fire from the same enemy were treated as mutually exclusive branches. Now grouped by `(source, attackId)` |
+| 2 | A player's HP bar pulsed forever after all enemies died | `HpWorst` and `IsSuperposedHP` disagreed about claims whose source no longer existed |
+| 3 | A two-tile-wide unit could overlap another after teleporting | Only the landing tile was checked, not the whole footprint |
+| 4 | The same unit could be returned twice by a grid query | A two-tile-wide unit is stored on two tiles and appeared twice in the list |
+| 5 | No friendly piece arrived on a third of turns 1–6 | The roll checked class headroom but not whether that class had any kinds available |
+| 6 | Setting the card interval to 1 meant no cards were ever drawn | `turn % 1 == 0` is always true; changed to `(turn - 1) % N == 0` |
+| 7 | Turn 1 granted one extra AP | The first call to the turn-start routine also applied the per-turn gain |
+| 8 | The entanglement link stayed drawn after a collapse | The collapse routine never cleared the link |
+| 9 | The whole board became unclickable | The main menu's full-screen image still had `raycastTarget` on when invisible |
+| 10 | The board was invisible in play mode | A full-screen image inside a screen-space-overlay canvas always covers world space |
+| 11 | No text rendered at all | A `Text` created at runtime has a null `font`; Unity only assigns one in the editor |
+| 12 | Parameters edited in code had no effect | Unity reads the values serialised in the scene, not the code defaults. Ran into this twice |
 
 ---
 
@@ -222,7 +239,7 @@ development timeline.
 **We did not backdate commits.** Doing so would have misrepresented the process.
 
 The accurate record is:
-- `ai-conversation-full.md` — the complete, timestamped conversation (Nov 22 → Dec 4).
+- `Docs/ai-conversation-full.md` — the complete, timestamped conversation (Nov 22 → Dec 4).
 - `Docs/changelog.md` — version-by-version changelog written during development.
 
 ---
