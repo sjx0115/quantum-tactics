@@ -1,83 +1,120 @@
-# 成员贡献说明 / Contribution Statement
+# Contribution Statement
 
 **CCST9077 Final Project — Quantum Tactics (量子战棋)**
 
-> 课程要求：*"For a group project, make sure that each group member contributes
-> substantially. The contribution of each group member should be spelled out
-> clearly, either in the work itself, or in an attached file."*
+> The course requires: *"For a group project, make sure that each group member
+> contributes substantially. The contribution of each group member should be
+> spelled out clearly, either in the work itself, or in an attached file."*
 
 ---
 
-## 提交前唯一的待办
+## Group members
 
-**下文 `<成员2姓名>` `<成员3姓名>` 三处需要替换成真实姓名，其余内容已可直接提交。**
-
-| 成员 | 在本项目中的角色 |
+| Member | Role |
 |---|---|
-| **成员 1**（GitHub `sjx0115`） | 主设计 / 全部代码（与 AI 协作）/ 测试 |
-| **王哲浩** | 美术：全部棋子、卡面、游戏图标（手绘） |
-| **`<成员2姓名>`** | 规则讨论 / 试玩反馈 |
-| **`<成员3姓名>`** | 规则讨论 / 试玩反馈 |
+| **Shen Jiaxu (申家旭)** — GitHub [`sjx0115`](https://github.com/sjx0115) | Game design · all balance numbers · algorithm design · animation design · code (with AI) · testing · documentation |
+| **Wang Zhehao (王哲浩)** | All artwork — hand-drawn units, card illustrations, game icon, aiming reticle, flag |
+| **Li Fangyao (李方耀)** | Rule design discussion · playtesting · original proposal for the teleportation card |
 
-**⚠️ 如果实际组员只有 2–3 人，请删掉多余的一行。如果某位成员还有别的具体贡献（比如提出了传态卡的原始方案），请补进下面对应的小节。**
+**All three members contributed substantially.** No member's work was
+substituted by another.
 
 ---
 
-## 成员 1 — 主设计 / 代码 / 测试
+## Shen Jiaxu (申家旭)
 
-| 项目 | 具体内容 |
+**Game design — the core mechanic.**
+Defined the central mechanic of the project: *damage from a superposed enemy is
+not applied immediately, but stored as a conditional claim that is resolved
+globally when the enemy collapses.* This is the foundation of the whole game.
+
+**All balance numbers.**
+Unit HP, damage, movement, action-point costs, the action-point economy, the
+reinforcement schedule, and card draw weights. Derived from a stated target
+(*"a pike should take five hits to kill a cannon"*) and then tuned by
+playtesting. Recorded in [`Docs/balance-tables.md`](Docs/balance-tables.md).
+
+**Algorithm design.**
+The quantum-state data structure (a weight map), the `(source, attackId)`
+grouping rule for damage claims, the termination condition for the collapse
+cascade, the rule that an enemy fires with *every* type it might be, and the
+per-type threat range.
+
+**Animation design.**
+Decided what should animate and how it should read: enemies cross-fading between
+their possible types, the entanglement link, the archer's landing reticle, and
+the attack range lighting up per type in phase with the icon.
+
+**Physical correctness.**
+Rejected the team's original teleportation card design, which produced a
+four-way uniform mixture (25% each of four unit types). After Bell measurement
+the measured subsystems are each **maximally mixed within their own two basis
+states** — a unit cannot exhibit a type it never had. The implemented card
+follows the corrected physics.
+
+**Code.**
+Worked with an AI assistant to implement all ~6,200 lines of C#. **The AI wrote
+the code; Shen Jiaxu supplied the specifications, reviewed it, and corrected its
+errors.** Full disclosure in [`AI_USAGE.md`](AI_USAGE.md).
+
+**Testing and debugging.**
+Led playtesting, found and reported almost all bugs. Twelve are catalogued in
+[`Docs/rules-manual.md`](Docs/rules-manual.md) §10.3.
+
+**Documentation.**
+Wrote and reviewed the README, rules manual, balance tables, design rationale
+and AI usage statement.
+
+**AI usage: the only member who used AI tools.** Their complete, unedited
+conversation is at
+[`Docs/ai-conversation-full.md`](Docs/ai-conversation-full.md).
+
+---
+
+## Wang Zhehao (王哲浩)
+
+**All artwork. Every image in this project was drawn by hand. No AI image
+generation was used at any point.**
+
+| Work | Detail |
 |---|---|
-| **核心机制设计** | 定义了本项目的核心机制：**敌人的伤害不以扣血的形式立即结算，而是存成"条件单据"，坍缩时再全局重算**。这是整个游戏的玩法基石。 |
-| **数值设计** | 全部兵种的血量 / 伤害 / 移动 / 行动点消耗、行动点经济、补给节奏、卡牌权重。按"戳刺 5 下打死火炮"这一目标反推，再经试玩调整。见 `Docs/balance-tables.md`。 |
-| **算法设计** | 设计量子态的数据结构（权重映射）、单据的 `(来源, 攻击编号)` 分组规则、坍缩级联的迭代终止条件、敌人"每种可能兵种各开一火"的规则、按兵种拆分的威胁范围。 |
-| **动画设计** | 定义单位如何在可能兵种之间渐变、纠缠连线的表现、弓手落点标记、范围如何跟随兵种切换。 |
-| **物理正确性把关** | 否决了组内提出的传态卡方案（"四种兵种各 25%"），指出 Bell 测量后各子系统只在自己两种基态内呈最大混合态。改为物理正确的实现。 |
-| **代码实现** | 与 AI 协作完成全部 C# 实现（约 6,200 行）。**AI 负责写代码，本人负责给规格、审阅、纠正错误** —— 详见 `AI_USAGE.md`。 |
-| **测试与调试** | 主导试玩，定位并报告了绝大多数 bug（`Docs/rules-manual.md` §10.3 记录了 12 条）。 |
-| **文档** | 撰写 / 审校 README、规则手册、数值总表、设计说明、AI 使用声明。 |
-| **AI 使用** | **本项目中唯一使用 AI 的成员** —— 完整对话记录见 `Docs/ai-conversation-full.md`。 |
+| **Unit sprites** | All pieces, in two team colour sets (deep blue and light blue) so the team could compare them |
+| **Card illustrations** | Interference, Entanglement, Superposition, **Teleportation**, **Black Hole** |
+| **Game icon** | **Hand-drawn, revised twice** |
+| **Aiming reticle** | The archer's landing marker |
+| **Battle flag** | The flag piece |
+| **Background** | `cosmo.png` starfield |
+
+**Also contributed a design suggestion**: that the card face should embed the
+illustration with the card text below it, rather than forcing a fixed 400×500
+layout. This directly shaped how the card UI was implemented.
+
+**AI usage: none.**
 
 ---
 
-## 王哲浩 — 美术
+## Li Fangyao (李方耀)
 
-| 项目 | 具体内容 |
-|---|---|
-| **棋子美术** | 手绘全部棋子图标，并提供**深蓝 / 浅蓝两套队伍配色**供界面选择。 |
-| **卡面美术** | 手绘全部量子卡卡面：干涉、纠缠、叠加、**隐形传态**、**黑洞**。 |
-| **游戏图标** | **纯手绘，共修改两版。** |
-| **瞄准图标** | 手绘弓手落点准星。 |
-| **旗帜** | 手绘战旗。 |
-| **背景** | 提供 `cosmo.png` 星空背景。 |
-| **素材规格建议** | 提出卡牌"把画嵌进去、下方写卡牌效果"的版式，影响了卡牌 UI 的实现。 |
+**Rule design discussion.**
+Took part in the design discussions and the trade-offs behind the rule set.
 
-**★ 该成员全程未使用任何 AI 工具（无 AI 图像生成，无 AI 对话）。**
+**Original proposal for the teleportation card.**
+Proposed the *idea* of using an entangled pair to move one unit's type
+distribution onto another. The original numbers were physically incorrect (a
+four-way uniform mixture); Shen Jiaxu corrected the physics and the implemented
+card follows the corrected version. **The concept belongs to Li Fangyao; the
+correction belongs to Shen Jiaxu.** See [`AI_USAGE.md`](AI_USAGE.md) §1.6.
 
----
+**Playtesting.**
+Played the build and gave feedback on feel, balance and readability.
 
-## `<成员2姓名>` — 规则讨论 / 试玩反馈
-
-| 项目 | 具体内容 |
-|---|---|
-| **规则讨论** | 参与规则设计讨论与取舍。 |
-| **试玩反馈** | 试玩并反馈手感、平衡与可理解性问题。 |
-| **传态卡原始构想** | 提出"用纠缠对把 C 的状态搬到 B 身上"的原始方案（后经成员 1 做物理修正）。见 `AI_USAGE.md` §1.6。 |
-
-**★ 该成员未使用任何 AI 工具。**
-
-**⚠️ 请补充该成员的具体贡献；如果贡献不足以上任一条，请如实修改本条。**
+**AI usage: none.**
 
 ---
 
-## `<成员3姓名>` — 规则讨论 / 试玩反馈
+## Summary
 
-**★ 该成员未使用任何 AI 工具。**
-
-**⚠️ 同上，请补充具体贡献。**
-
----
-
-## 一句话总结
-
-> **游戏设计、全部数值、算法设计、动画设计、全部美术由人类完成；
-> AI 仅负责把这些设计写成代码，且全过程记录可查。**
+> **Game design, all balance numbers, algorithm design, animation design and all
+> artwork were produced by the group without AI.
+> The AI wrote the code from the group's specifications.
+> Only one member used AI tools, and their complete conversation is disclosed.**
